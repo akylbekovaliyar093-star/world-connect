@@ -3,19 +3,19 @@
 **Minecraft:** 1.21.11  
 **Loader:** NeoForge 21.11.48  
 **Java:** 21  
-**Version:** 0.1.0 Alpha
+**Version:** 0.1.1 Alpha
 
 World Connect aims to let friends play together across the internet, with consent-based resource-pack synchronization and mod compatibility checks.
 
-## Alpha 0.1.0
+## Alpha 0.1.1
 
-This initial commit provides:
-- NeoForge mod entry point and metadata.
-- Java 21 / NeoForge Gradle build configuration.
-- GitHub Actions build workflow.
-- Initial feature roadmap.
+Added:
+- In-game World Connect screen.
+- Press **O** to open the menu.
+- Host World, Join World, Friends, and Back buttons.
+- Clear in-game status messages for features that are not implemented yet.
 
-Not implemented yet: internet relay, invitations, cross-network connectivity, mod installation, or automatic resource downloads. This starter build does not yet make worlds joinable over the internet.
+Not implemented yet: internet relay, invitations, cross-network connectivity, friend accounts, mod installation, or automatic resource downloads. The menu is an early interface and does not yet make worlds joinable over the internet.
 
 ## Planned architecture
 
