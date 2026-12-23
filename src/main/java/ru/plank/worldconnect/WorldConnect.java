@@ -11,7 +11,8 @@ public final class WorldConnect {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     public WorldConnect(ModContainer modContainer) {
-        LOGGER.info("World Connect Alpha 0.1.0 initialized.");
+        LOGGER.info("World Connect Alpha 0.1.1 initialized.");
+        LOGGER.info("The friends menu is available with the O key.");
         LOGGER.info("Internet relay and resource synchronization are planned for later alpha builds.");
     }
 }
