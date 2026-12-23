@@ -9,55 +9,33 @@ public final class WorldConnectScreen extends Screen {
     private String status = "Your friends list will appear here.";
 
     public WorldConnectScreen() {
-        super(Component.literal("World Connect"));
+        super(Component.translatable("screen.worldconnect.title"));
     }
 
     @Override
     protected void init() {
-        int centerX = this.width / 2;
-        int buttonWidth = 200;
-        int left = centerX - buttonWidth / 2;
+        int left = this.width / 2 - 100;
+        int centerY = this.height / 2;
 
-        this.addRenderableWidget(Button.builder(
-                Component.literal("Host World"),
-                button -> status = "Hosting is not available yet. Internet relay is planned for a later build."
-        ).bounds(left, this.height / 2 - 36, buttonWidth, 20).build());
-
-        this.addRenderableWidget(Button.builder(
-                Component.literal("Join World"),
-                button -> status = "Joining is not available yet. Invitations are planned for a later build."
-        ).bounds(left, this.height / 2 - 10, buttonWidth, 20).build());
-
-        this.addRenderableWidget(Button.builder(
-                Component.literal("Friends"),
-                button -> status = "Friends list is coming in a future Alpha update."
-        ).bounds(left, this.height / 2 + 16, buttonWidth, 20).build());
-
-        this.addRenderableWidget(Button.builder(
-                Component.literal("Back"),
-                button -> this.onClose()
-        ).bounds(left, this.height / 2 + 52, buttonWidth, 20).build());
+        this.addRenderableWidget(Button.builder(Component.translatable("screen.worldconnect.host"),
+                button -> status = "Hosting is not available yet.").bounds(left, centerY - 36, 200, 20).build());
+        this.addRenderableWidget(Button.builder(Component.translatable("screen.worldconnect.join"),
+                button -> status = "Joining is not available yet.").bounds(left, centerY - 10, 200, 20).build());
+        this.addRenderableWidget(Button.builder(Component.translatable("screen.worldconnect.friends"),
+                button -> status = "Friends list is coming in a future Alpha update.").bounds(left, centerY + 16, 200, 20).build());
+        this.addRenderableWidget(Button.builder(Component.translatable("gui.back"),
+                button -> this.onClose()).bounds(left, centerY + 52, 200, 20).build());
     }
 
     @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.drawCenteredString(this.font, this.title, this.width / 2, 30, 0xFFFFFF);
-        guiGraphics.drawCenteredString(
-                this.font,
-                Component.literal("Play together, wherever you are."),
-                this.width / 2,
-                this.height / 2 - 64,
-                0xA0A0A0
-        );
-        guiGraphics.drawCenteredString(
-                this.font,
-                Component.literal(status),
-                this.width / 2,
-                this.height / 2 + 84,
-                0xFFD36A
-        );
-        super.render(guiGraphics, mouseX, mouseY, partialTick);
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        this.renderBackground(graphics, mouseX, mouseY, partialTick);
+        graphics.drawCenteredString(this.font, this.title, this.width / 2, 30, 0xFFFFFF);
+        graphics.drawCenteredString(this.font, "Play together, wherever you are.",
+                this.width / 2, this.height / 2 - 64, 0xA0A0A0);
+        graphics.drawCenteredString(this.font, status, this.width / 2,
+                this.height / 2 + 84, 0xFFD36A);
+        super.render(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override
