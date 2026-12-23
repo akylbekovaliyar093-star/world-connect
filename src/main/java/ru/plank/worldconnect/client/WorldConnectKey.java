@@ -3,7 +3,6 @@ package ru.plank.worldconnect.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -15,16 +14,10 @@ import org.lwjgl.glfw.GLFW;
 public final class WorldConnectKey {
     private static final KeyMapping.Category CATEGORY =
             KeyMapping.Category.register(Identifier.fromNamespaceAndPath("worldconnect", "main"));
-
     private static final Lazy<KeyMapping> OPEN_MENU = Lazy.of(() -> new KeyMapping(
-            "key.worldconnect.open_menu",
-            InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_O,
-            CATEGORY
-    ));
+            "key.worldconnect.open_menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_O, CATEGORY));
 
-    private WorldConnectKey() {
-    }
+    private WorldConnectKey() {}
 
     public static void register(IEventBus modEventBus) {
         modEventBus.addListener(WorldConnectKey::registerKeyMappings);
